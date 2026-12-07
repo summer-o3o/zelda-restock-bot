@@ -1,11 +1,22 @@
 # 🎮 닌텐도 스토어 재입고 알림 봇
 
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white" />
+  <img src="https://img.shields.io/badge/Discord-5865F2?style=flat-square&logo=discord&logoColor=white" />
+  <img src="https://img.shields.io/badge/서버-없음·무료-16a34a?style=flat-square" />
+</p>
+
 닌텐도 스토어 상품 페이지를 **1분마다** 확인해서, 품절이던 상품이 다시 구매 가능해지면 디스코드로 알려주는 봇이에요.
 GitHub Actions에서 돌아가서 서버 없이 무료로 24시간 동작해요.
 
 지금 확인하는 상품: [Nintendo Switch 2 Pro 컨트롤러 젤다의 전설 40주년 애니버서리 에디션](https://store.nintendo.co.kr/beeafstdakor)
 
+<p align="center"><img src="docs/preview.png" width="620" alt="디스코드 알림 모습: 재입고(초록)·추첨 판매(노랑)" /></p>
+
 ## 동작 방식
+
+<p align="center"><img src="docs/flow.png" width="620" alt="동작 흐름: 5분마다 실행 → 1분 간격 확인 → 상태가 바뀌면 → 디스코드 알림" /></p>
 
 ```
 cron-job.org (5분마다 실행 신호)
