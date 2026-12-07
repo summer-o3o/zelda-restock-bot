@@ -12,11 +12,14 @@ GitHub Actions에서 돌아가서 서버 없이 무료로 24시간 동작해요.
 
 지금 확인하는 상품: [Nintendo Switch 2 Pro 컨트롤러 젤다의 전설 40주년 애니버서리 에디션](https://store.nintendo.co.kr/beeafstdakor)
 
-<p align="center"><img src="docs/preview.png" width="620" alt="디스코드 알림 모습: 재입고(초록)·추첨 판매(노랑)" /></p>
+<p align="center">
+  <img src="docs/01-alert-phone.png" width="220" alt="디스코드 알림 모습" />
+  <img src="docs/02-flow-phone.png" width="220" alt="동작 흐름" />
+  <img src="docs/03-log-phone.png" width="220" alt="실행 기록 log.md" />
+</p>
 
 ## 동작 방식
 
-<p align="center"><img src="docs/flow.png" width="620" alt="동작 흐름: 5분마다 실행 → 1분 간격 확인 → 상태가 바뀌면 → 디스코드 알림" /></p>
 
 ```
 cron-job.org (5분마다 실행 신호)
