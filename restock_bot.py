@@ -137,8 +137,14 @@ def describe_page(html):
 def detect_stock(html):
     """
     닌텐도 스토어(Magento) 상품 페이지에서 재고 상태를 읽는다.
-    반환: "in"(구매 가능) / "out"(품절) / "unknown"(판단 불가)
+    반환: "in"(구매 가능) / "out"(품절) / "lottery"(추첨 판매) / "unknown"(판단 불가)
     """
+    # 추첨 판매 페이지는 응모 가능이어도 구매 가능이 아니라서 따로 구분
+    #   예: <title>[추첨 판매 응모] 상품 이름 ...</title>
+    title = re.search(r"<title>(.*?)</title>", html, re.S)
+    if title and "추첨" in title.group(1):
+        return "lottery"
+
     # 1순위: 가격 옆 재고 표시  <div class="stock unavailable" ...><span>품절</span>
     block = re.search(r'product-info-stock-sku.*?class="stock (available|unavailable)"', html, re.S)
     if block:
@@ -288,7 +294,7 @@ def main():
         previous = state.get("status")
         print(f"[{stamp}] 재고 상태: {status} (이전: {previous})")
 
-        if status in ("in", "out") and status != previous:
+        if status in ("in", "out", "lottery") and status != previous:
             if status == "in":
                 sent = notify(
                     f"🎮 재입고! {PRODUCT_NAME}",
@@ -296,8 +302,15 @@ def main():
                     0x2ECC71,
                 )
                 log.append(f"- **{stamp}** ✅ 재입고 알림 전송 ({sent}곳)")
-            elif previous == "in":
-                log.append(f"- **{stamp}** ❌ 다시 품절")
+            elif status == "lottery":
+                sent = notify(
+                    f"🎟️ 추첨 판매 중! {PRODUCT_NAME}",
+                    "지금 닌텐도 스토어에서 추첨 판매 응모를 받고 있어요!",
+                    0xF1C40F,
+                )
+                log.append(f"- **{stamp}** 🎟️ 추첨 판매 알림 전송 ({sent}곳)")
+            elif previous in ("in", "lottery"):
+                log.append(f"- **{stamp}** ❌ 품절")
             else:
                 log.append(f"- **{stamp}** 🆕 첫 확인: 품절 상태")
 
