@@ -13,7 +13,7 @@ PRODUCT_URL = "https://store.nintendo.co.kr/beeafstdakor"
 PRODUCT_NAME = "Nintendo Switch 2 Pro 컨트롤러 젤다의 전설 40주년 애니버서리 에디션"
 
 # 한 번 실행할 때 1분 간격으로 5번 확인 (cron-job.org가 5분마다 실행)
-CHECKS_PER_RUN = 5
+CHECKS_PER_RUN = 4
 CHECK_INTERVAL_SECONDS = 60
 
 STATE_FILE = "state.json"
